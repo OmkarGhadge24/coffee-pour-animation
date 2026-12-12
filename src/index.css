@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --bg: #e7eef1; --panel: #f8fbfc; --ink: #132238; --soft: #4a5a70;
+  --blue: #2146c7; --on: #fff; --coffee: #5b321f; --crema: #c98b45; --line: #bccbd4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101a27; --panel: #192637; --ink: #e8f0f6; --soft: #a7b7c9;
+    --blue: #8ea6ff; --on: #0d1730; --coffee: #8a5133; --crema: #e0a866; --line: #34475d;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-panel: var(--panel); --color-ink: var(--ink);
+  --color-soft: var(--soft); --color-blue: var(--blue); --color-on: var(--on);
+  --color-coffee: var(--coffee); --color-crema: var(--crema); --color-line: var(--line);
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  body { @apply bg-bg font-sans text-ink; }
+  button { @apply cursor-pointer; }
+  :focus-visible { @apply outline-3 outline-offset-3 outline-blue; }
+}
