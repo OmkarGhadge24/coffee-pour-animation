@@ -1,14 +1,13 @@
 name: Basic CI
 
-on:
-	push
+on: push
 
 jobs:
-	build:
-		runs-on: ubuntu-latest
-		steps:
-			- name: Check out repository
-				uses: actions/checkout@v4
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
 
-			- name: Run a basic command
-				run: echo "GitHub Actions workflow is running"
+      - name: Run a basic command
+        run: echo "GitHub Actions workflow is running"
