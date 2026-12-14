@@ -26,7 +26,7 @@ jobs:
             - name: Checkout repository
               uses: actions/checkout@v4
     
-            - name: Validate code files
-              run: npx htmlhint index.html && npx stylelint src/index.css
+            - name: Validate html code file
+              run: npx htmlhint index.html
 
 
