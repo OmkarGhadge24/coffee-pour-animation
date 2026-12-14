@@ -1,0 +1,17 @@
+name: Adv CI
+
+on: 
+    workflow_run: 
+        workflows: ["Basic CI"]
+        types:
+            - completed
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run a basic command
+        run: echo "Sequential Actions workflow is running"
