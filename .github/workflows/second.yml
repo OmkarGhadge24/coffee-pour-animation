@@ -1,0 +1,11 @@
+name: Demo CI
+
+on: workflow_dispatch
+
+jobs: 
+    hello-world:
+        runs-on: ubuntu-latest
+        steps :
+            - name: "Hello demo workplace"
+              run : echo "Hello World"
+

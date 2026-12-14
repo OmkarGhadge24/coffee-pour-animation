@@ -1,0 +1,32 @@
+name: Jobs Test
+
+on: push
+
+jobs:
+    validate-html:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+    
+            - name: Validate HTML files
+              run: test -f index.html && echo "index.html exists" || echo "index.html does not exist"
+    validate-css:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+    
+            - name: Validate CSS files
+              run: test -f index.css && echo "index.css exists" || echo "index.css does not exist"
+    validate-code:
+        needs: [validate-html, validate-css]
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+    
+            - name: Validate code files
+              run: npx htmlhint index.html && npx stylelint index.css
+
+
